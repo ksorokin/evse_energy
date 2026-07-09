@@ -1,0 +1,12 @@
+{
+  "domain": "evse_energy",
+  "name": "EVSE Energy",
+  "codeowners": ["@konstantin-sorokin"],
+  "config_flow": true,
+  "documentation": "https://github.com/konstantin-sorokin/evse-energy-homeassistant",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/konstantin-sorokin/evse-energy-homeassistant/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
