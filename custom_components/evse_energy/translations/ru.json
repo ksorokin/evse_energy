@@ -1,0 +1,194 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Подключение к зарядной станции EVSE Energy",
+        "description": "Введите IP-адрес зарядной станции в вашей локальной сети.",
+        "data": {
+          "host": "IP-адрес"
+        },
+        "data_description": {
+          "host": "IP-адрес станции в локальной сети, например 192.168.1.50"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться. Проверьте IP-адрес и доступность станции.",
+      "unknown": "Непредвиденная ошибка"
+    },
+    "abort": {
+      "already_configured": "Эта станция уже настроена."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры EVSE Energy",
+        "data": {
+          "scan_interval": "Интервал опроса (секунды)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Состояние",
+        "state": {
+          "unknown": "Нет данных",
+          "ready": "Готов",
+          "waiting": "Ожидание автомобиля",
+          "charging": "Заряд",
+          "state_d": "Состояние D",
+          "state_e": "Состояние E",
+          "state_f": "Состояние F",
+          "leakage_high": "Утечка (высокая)",
+          "no_ground": "Нет заземления",
+          "overtemp_plug": "Перегрев вилки",
+          "overtemp_relay": "Перегрев реле",
+          "overcurrent": "Превышение тока",
+          "overvoltage": "Превышение напряжения",
+          "undervoltage": "Низкое напряжение",
+          "limited_by_time": "Ограничено по времени",
+          "limited_by_energy": "Ограничено по энергии",
+          "limited_by_money": "Ограничено по стоимости",
+          "limited_by_schedule_1": "Ограничено расписанием 1",
+          "limited_by_schedule_2": "Ограничено расписанием 2",
+          "disabled_by_user": "Отключено пользователем",
+          "relay_stuck": "Ошибка реле",
+          "limited_by_adaptive": "Ограничено адаптивным режимом",
+          "diode_error": "Ошибка диода",
+          "leakage_low": "Утечка (низкая)"
+        }
+      },
+      "power": {
+        "name": "Мощность"
+      },
+      "voltage_l1": {
+        "name": "Напряжение L1"
+      },
+      "voltage_l2": {
+        "name": "Напряжение L2"
+      },
+      "voltage_l3": {
+        "name": "Напряжение L3"
+      },
+      "current_l1": {
+        "name": "Ток L1"
+      },
+      "current_l2": {
+        "name": "Ток L2"
+      },
+      "current_l3": {
+        "name": "Ток L3"
+      },
+      "temperature_1": {
+        "name": "Температура (реле)"
+      },
+      "temperature_2": {
+        "name": "Температура (вилка)"
+      },
+      "total_energy": {
+        "name": "Всего энергии"
+      },
+      "session_energy": {
+        "name": "Энергия сессии"
+      },
+      "session_time": {
+        "name": "Время сессии"
+      },
+      "session_money": {
+        "name": "Стоимость сессии"
+      },
+      "meter_1_energy": {
+        "name": "Энергия счётчика 1"
+      },
+      "meter_2_energy": {
+        "name": "Энергия счётчика 2"
+      },
+      "adaptive_current": {
+        "name": "Адаптивный ток"
+      },
+      "adaptive_mode_status": {
+        "name": "Адаптивный режим",
+        "state": {
+          "off": "Выкл",
+          "voltage": "Напряжение",
+          "auto": "Авто",
+          "power": "Мощность"
+        }
+      },
+      "evse_type": {
+        "name": "Тип EVSE",
+        "state": {
+          "single_phase": "Однофазный",
+          "three_phase": "Трёхфазный"
+        }
+      },
+      "leakage_current": {
+        "name": "Ток утечки"
+      },
+      "battery_voltage": {
+        "name": "Напряжение резервной батареи"
+      }
+    },
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Автомобиль подключён"
+      },
+      "charging": {
+        "name": "Заряд"
+      },
+      "enabled": {
+        "name": "Выход включён"
+      },
+      "ground_fault": {
+        "name": "Неисправность заземления"
+      }
+    },
+    "switch": {
+      "charging_enabled": {
+        "name": "Зарядка"
+      },
+      "restricted_mode": {
+        "name": "Ограниченный режим (16 А)"
+      },
+      "ground_check": {
+        "name": "Контроль заземления"
+      },
+      "one_charge": {
+        "name": "Одна зарядка"
+      },
+      "led_control": {
+        "name": "Светодиодная индикация"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Ток зарядки"
+      },
+      "adaptive_voltage": {
+        "name": "Порог адаптивного напряжения"
+      }
+    },
+    "select": {
+      "adaptive_mode": {
+        "name": "Адаптивный режим",
+        "state": {
+          "off": "Выкл",
+          "voltage": "Напряжение",
+          "auto": "Авто",
+          "power": "Мощность"
+        }
+      }
+    },
+    "button": {
+      "reset_meter_1": {
+        "name": "Сбросить счётчик 1"
+      },
+      "reset_meter_2": {
+        "name": "Сбросить счётчик 2"
+      }
+    }
+  }
+}

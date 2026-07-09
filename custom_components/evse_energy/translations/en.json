@@ -61,29 +61,61 @@
           "leakage_low": "Leakage (low)"
         }
       },
-      "power": { "name": "Power" },
-      "voltage_l1": { "name": "Voltage L1" },
-      "voltage_l2": { "name": "Voltage L2" },
-      "voltage_l3": { "name": "Voltage L3" },
-      "current_l1": { "name": "Current L1" },
-      "current_l2": { "name": "Current L2" },
-      "current_l3": { "name": "Current L3" },
-      "temperature_1": { "name": "Temperature (relay)" },
-      "temperature_2": { "name": "Temperature (plug)" },
-      "total_energy": { "name": "Total energy" },
-      "session_energy": { "name": "Session energy" },
-      "session_time": { "name": "Session time" },
-      "session_money": { "name": "Session cost" },
-      "meter_1_energy": { "name": "Meter 1 energy" },
-      "meter_2_energy": { "name": "Meter 2 energy" },
-      "adaptive_current": { "name": "Adaptive current" },
+      "power": {
+        "name": "Power"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "current_l1": {
+        "name": "Current L1"
+      },
+      "current_l2": {
+        "name": "Current L2"
+      },
+      "current_l3": {
+        "name": "Current L3"
+      },
+      "temperature_1": {
+        "name": "Temperature (relay)"
+      },
+      "temperature_2": {
+        "name": "Temperature (plug)"
+      },
+      "total_energy": {
+        "name": "Total energy"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "session_time": {
+        "name": "Session time"
+      },
+      "session_money": {
+        "name": "Session cost"
+      },
+      "meter_1_energy": {
+        "name": "Meter 1 energy"
+      },
+      "meter_2_energy": {
+        "name": "Meter 2 energy"
+      },
+      "adaptive_current": {
+        "name": "Adaptive current"
+      },
       "adaptive_mode_status": {
         "name": "Adaptive mode",
         "state": {
           "off": "Off",
-          "mode_1": "Mode 1",
-          "mode_2": "Mode 2",
-          "mode_3": "Mode 3"
+          "voltage": "Voltage",
+          "auto": "Auto",
+          "power": "Power"
         }
       },
       "evse_type": {
@@ -93,40 +125,70 @@
           "three_phase": "Three phase"
         }
       },
-      "leakage_current": { "name": "Leakage current" },
-      "battery_voltage": { "name": "Backup battery voltage" }
+      "leakage_current": {
+        "name": "Leakage current"
+      },
+      "battery_voltage": {
+        "name": "Backup battery voltage"
+      }
     },
     "binary_sensor": {
-      "car_connected": { "name": "Vehicle connected" },
-      "charging": { "name": "Charging" },
-      "enabled": { "name": "Output enabled" },
-      "ground_fault": { "name": "Ground fault" }
+      "car_connected": {
+        "name": "Vehicle connected"
+      },
+      "charging": {
+        "name": "Charging"
+      },
+      "enabled": {
+        "name": "Output enabled"
+      },
+      "ground_fault": {
+        "name": "Ground fault"
+      }
     },
     "switch": {
-      "charging_enabled": { "name": "Charging" },
-      "restricted_mode": { "name": "Restricted mode (16 A)" },
-      "ground_check": { "name": "Ground check" },
-      "one_charge": { "name": "Single charge" },
-      "led_control": { "name": "LED indication" }
+      "charging_enabled": {
+        "name": "Charging"
+      },
+      "restricted_mode": {
+        "name": "Restricted mode (16 A)"
+      },
+      "ground_check": {
+        "name": "Ground check"
+      },
+      "one_charge": {
+        "name": "Single charge"
+      },
+      "led_control": {
+        "name": "LED indication"
+      }
     },
     "number": {
-      "charging_current": { "name": "Charging current" },
-      "adaptive_voltage": { "name": "Adaptive voltage threshold" }
+      "charging_current": {
+        "name": "Charging current"
+      },
+      "adaptive_voltage": {
+        "name": "Adaptive voltage threshold"
+      }
     },
     "select": {
       "adaptive_mode": {
         "name": "Adaptive mode",
         "state": {
           "off": "Off",
-          "mode_1": "Mode 1",
-          "mode_2": "Mode 2",
-          "mode_3": "Mode 3"
+          "voltage": "Voltage",
+          "auto": "Auto",
+          "power": "Power"
         }
       }
     },
     "button": {
-      "reset_meter_1": { "name": "Reset meter 1" },
-      "reset_meter_2": { "name": "Reset meter 2" }
+      "reset_meter_1": {
+        "name": "Reset meter 1"
+      },
+      "reset_meter_2": {
+        "name": "Reset meter 2"
+      }
     }
   }
 }

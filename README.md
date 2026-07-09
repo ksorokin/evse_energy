@@ -65,9 +65,30 @@ IP can change without duplicating the device.
 - This first release covers core monitoring + control. Schedules, tariffs,
   time/energy/money limits, clock/timezone, and Wi-Fi configuration are
   documented in [`docs/API.md`](docs/API.md) and can be added incrementally.
-- Brand icons: to show a logo in HACS/HA, the `evse_energy` domain must be added
-  to the [home-assistant/brands](https://github.com/home-assistant/brands) repo
-  (a separate PR). The integration works without it.
+- Entity icons ship in [`custom_components/evse_energy/icons.json`](custom_components/evse_energy/icons.json)
+  and show up immediately — no external repo needed.
+
+## Integration/device icon
+
+The green plug icon **only appears in the Home Assistant UI after it is added to
+the central [`home-assistant/brands`](https://github.com/home-assistant/brands)
+repository** — Home Assistant does **not** load a brand icon from a custom
+integration's own folder. This is a one-time PR, unrelated to installing the
+integration (which works fine without it).
+
+Ready-to-submit PNGs are pre-generated in [`brands/`](brands/) (source:
+[`assets/icon.svg`](assets/icon.svg)). To submit:
+
+1. Fork `home-assistant/brands`.
+2. Create `custom_integrations/evse_energy/` and copy in:
+   - `icon.png` (256×256) and `icon@2x.png` (512×512)
+   - `logo.png` and `logo@2x.png` (optional; may equal the icons)
+3. Open a PR. Once merged, HACS and the HA integrations/devices pages show the
+   icon automatically by the `evse_energy` domain.
+
+Prefer the charger's own favicon instead? Grab it on your LAN:
+`curl http://<charger-ip>/favicon.ico -o brands/icon.png`, then resize to
+256×256 / 512×512.
 
 ## Disclaimer
 

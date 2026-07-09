@@ -32,6 +32,9 @@ LIMIT_SCHEDULE_1_ENERGY: Final = 5
 LIMIT_SCHEDULE_1_CURRENT: Final = 6
 LIMIT_SCHEDULE_2_ENERGY: Final = 7
 LIMIT_SCHEDULE_2_CURRENT: Final = 8
+# NOTE: bit 9 is a "stop charging" flag (UI label: "Остановить процесс заряда").
+# SET  => charging stopped/disabled; CLEAR => charging enabled. Semantics are
+# therefore inverted relative to the constant name.
 LIMIT_EVSE_ENABLED: Final = 9
 LIMIT_LIMITS_SUSPENDED: Final = 10
 LIMIT_DELAYED_LIMIT: Final = 11
@@ -79,9 +82,9 @@ PILOT_CONNECTED_VALUES: Final = {2, 3, 5}
 AI_MODE_OFF: Final = 0
 AI_MODE_MAP: Final[dict[int, str]] = {
     0: "off",
-    1: "mode_1",
-    2: "mode_2",
-    3: "mode_3",
+    1: "voltage",
+    2: "auto",
+    3: "power",
 }
 AI_MODE_OPTIONS: Final = [AI_MODE_MAP[k] for k in sorted(AI_MODE_MAP)]
 AI_MODE_TO_VALUE: Final = {v: k for k, v in AI_MODE_MAP.items()}

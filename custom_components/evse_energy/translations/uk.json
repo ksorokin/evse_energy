@@ -1,0 +1,194 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення до зарядної станції EVSE Energy",
+        "description": "Введіть IP-адресу зарядної станції у вашій локальній мережі.",
+        "data": {
+          "host": "IP-адреса"
+        },
+        "data_description": {
+          "host": "IP-адреса станції в локальній мережі, наприклад 192.168.1.50"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися. Перевірте IP-адресу та доступність станції.",
+      "unknown": "Неочікувана помилка"
+    },
+    "abort": {
+      "already_configured": "Цю станцію вже налаштовано."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри EVSE Energy",
+        "data": {
+          "scan_interval": "Інтервал опитування (секунди)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Стан",
+        "state": {
+          "unknown": "Немає даних",
+          "ready": "Готовий",
+          "waiting": "Очікування автомобіля",
+          "charging": "Заряджання",
+          "state_d": "Стан D",
+          "state_e": "Стан E",
+          "state_f": "Стан F",
+          "leakage_high": "Витік (високий)",
+          "no_ground": "Немає заземлення",
+          "overtemp_plug": "Перегрів вилки",
+          "overtemp_relay": "Перегрів реле",
+          "overcurrent": "Перевищення струму",
+          "overvoltage": "Перевищення напруги",
+          "undervoltage": "Низька напруга",
+          "limited_by_time": "Обмежено за часом",
+          "limited_by_energy": "Обмежено за енергією",
+          "limited_by_money": "Обмежено за вартістю",
+          "limited_by_schedule_1": "Обмежено розкладом 1",
+          "limited_by_schedule_2": "Обмежено розкладом 2",
+          "disabled_by_user": "Вимкнено користувачем",
+          "relay_stuck": "Помилка реле",
+          "limited_by_adaptive": "Обмежено адаптивним режимом",
+          "diode_error": "Помилка діода",
+          "leakage_low": "Витік (низький)"
+        }
+      },
+      "power": {
+        "name": "Потужність"
+      },
+      "voltage_l1": {
+        "name": "Напруга L1"
+      },
+      "voltage_l2": {
+        "name": "Напруга L2"
+      },
+      "voltage_l3": {
+        "name": "Напруга L3"
+      },
+      "current_l1": {
+        "name": "Струм L1"
+      },
+      "current_l2": {
+        "name": "Струм L2"
+      },
+      "current_l3": {
+        "name": "Струм L3"
+      },
+      "temperature_1": {
+        "name": "Температура (реле)"
+      },
+      "temperature_2": {
+        "name": "Температура (вилка)"
+      },
+      "total_energy": {
+        "name": "Всього енергії"
+      },
+      "session_energy": {
+        "name": "Енергія сесії"
+      },
+      "session_time": {
+        "name": "Час сесії"
+      },
+      "session_money": {
+        "name": "Вартість сесії"
+      },
+      "meter_1_energy": {
+        "name": "Енергія лічильника 1"
+      },
+      "meter_2_energy": {
+        "name": "Енергія лічильника 2"
+      },
+      "adaptive_current": {
+        "name": "Адаптивний струм"
+      },
+      "adaptive_mode_status": {
+        "name": "Адаптивний режим",
+        "state": {
+          "off": "Вимк",
+          "voltage": "Напруга",
+          "auto": "Авто",
+          "power": "Потужність"
+        }
+      },
+      "evse_type": {
+        "name": "Тип EVSE",
+        "state": {
+          "single_phase": "Однофазний",
+          "three_phase": "Трифазний"
+        }
+      },
+      "leakage_current": {
+        "name": "Струм витоку"
+      },
+      "battery_voltage": {
+        "name": "Напруга резервної батареї"
+      }
+    },
+    "binary_sensor": {
+      "car_connected": {
+        "name": "Автомобіль підключено"
+      },
+      "charging": {
+        "name": "Заряджання"
+      },
+      "enabled": {
+        "name": "Вихід увімкнено"
+      },
+      "ground_fault": {
+        "name": "Несправність заземлення"
+      }
+    },
+    "switch": {
+      "charging_enabled": {
+        "name": "Заряджання"
+      },
+      "restricted_mode": {
+        "name": "Обмежений режим (16 А)"
+      },
+      "ground_check": {
+        "name": "Контроль заземлення"
+      },
+      "one_charge": {
+        "name": "Одне заряджання"
+      },
+      "led_control": {
+        "name": "Світлодіодна індикація"
+      }
+    },
+    "number": {
+      "charging_current": {
+        "name": "Струм заряджання"
+      },
+      "adaptive_voltage": {
+        "name": "Поріг адаптивної напруги"
+      }
+    },
+    "select": {
+      "adaptive_mode": {
+        "name": "Адаптивний режим",
+        "state": {
+          "off": "Вимк",
+          "voltage": "Напруга",
+          "auto": "Авто",
+          "power": "Потужність"
+        }
+      }
+    },
+    "button": {
+      "reset_meter_1": {
+        "name": "Скинути лічильник 1"
+      },
+      "reset_meter_2": {
+        "name": "Скинути лічильник 2"
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import GROUND_CTRL_OFF, GROUND_CTRL_ON, LIMIT_EVSE_ENABLED
+from .const import GROUND_CTRL_OFF, GROUND_CTRL_ON
 from .coordinator import EvseConfigEntry, EvseEnergyCoordinator
 from .entity import EvseEnergyEntity
 
@@ -50,8 +50,9 @@ SWITCHES: tuple[EvseSwitchDescription, ...] = (
         key="charging_enabled",
         translation_key="charging_enabled",
         device_class=SwitchDeviceClass.SWITCH,
-        is_on_fn=lambda c: c.limit_bit(LIMIT_EVSE_ENABLED),
-        set_fn=lambda c, on: c.async_set_limit_bit(LIMIT_EVSE_ENABLED, on),
+        # Bit 9 is a "stop charging" flag; coordinator handles the inversion.
+        is_on_fn=lambda c: c.charging_enabled,
+        set_fn=lambda c, on: c.async_set_charging(on),
     ),
     EvseSwitchDescription(
         key="restricted_mode",

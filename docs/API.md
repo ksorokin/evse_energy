@@ -190,14 +190,21 @@ flipping the bit):
 | 6 | 64 | `SCHEDULE_1_CURRENT` |
 | 7 | 128 | `SCHEDULE_2_ENERGY` |
 | 8 | 256 | `SCHEDULE_2_CURRENT` |
-| 9 | 512 | `EVSE_ENABLED` ← **main charging on/off** |
+| 9 | 512 | `EVSE_ENABLED` ← **"stop charging" flag** (see note) |
 | 10 | 1024 | `LIMITS_SUSPENDED` |
 | 11 | 2048 | `DELAYED_LIMIT` |
 | 12 | 4096 | `ERRORS_SUSPENDED` |
 | 13 | 8192 | `SCHEDS_SUSPENDED` |
 
-**To start charging:** `limitsStatus |= 512` then POST it.
-**To stop charging:** `limitsStatus &= ~512` then POST it.
+> ⚠️ **Bit 9 is inverted** relative to its name. The UI control that flips it is
+> labelled *"Остановить процесс заряда"* ("Stop the charging process"): when the
+> toggle is ON, the bit is **set** and charging **stops**. So **set = charging
+> disabled**, **clear = charging enabled**. This matches the sample payload,
+> where `limitsStatus:512` (bit 9 set) accompanies `state:20` ("disabled by
+> user").
+
+**To start charging:** `limitsStatus &= ~512` then POST it (clear the bit).
+**To stop charging:** `limitsStatus |= 512` then POST it (set the bit).
 
 ---
 
@@ -220,10 +227,10 @@ All are `postPageEvent("<name>", <value>)`:
 
 | Name | Values | Effect |
 |------|--------|--------|
-| `limitsStatus` | int bitfield | Enable/disable charging + all limit toggles (see bits) |
+| `limitsStatus` | int bitfield | Enable/disable charging (bit 9, inverted) + all limit toggles (see bits) |
 | `currentSet` | A (min…curDesign, ≤16 if restricted) | Charging current |
 | `restricted_mode` | 0/1 | Cap current at 16 A |
-| `aiMode` | 0/1/2/3 | Adaptive mode: 0=off, 1/2/3 = modes |
+| `aiMode` | 0/1/2/3 | Adaptive mode: 0=off, 1=Voltage, 2=Auto, 3=Power |
 | `aiVoltage` | V | Adaptive voltage threshold |
 | `aiPatameter` | int | Adaptive power parameter |
 | `groundCtrl` | 1/2 | Ground check off/on |

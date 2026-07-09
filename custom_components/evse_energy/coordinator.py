@@ -112,5 +112,13 @@ class EvseEnergyCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     @property
     def charging_enabled(self) -> bool:
-        """Return whether the charging output is enabled."""
-        return self.limit_bit(LIMIT_EVSE_ENABLED)
+        """Return whether charging is enabled.
+
+        Bit 9 is a "stop charging" flag, so it is inverted: SET means charging
+        is stopped/disabled.
+        """
+        return not self.limit_bit(LIMIT_EVSE_ENABLED)
+
+    async def async_set_charging(self, enabled: bool) -> None:
+        """Enable or disable charging (inverts the underlying stop-bit)."""
+        await self.async_set_limit_bit(LIMIT_EVSE_ENABLED, not enabled)

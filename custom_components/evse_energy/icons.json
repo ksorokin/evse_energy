@@ -1,0 +1,40 @@
+{
+  "entity": {
+    "sensor": {
+      "status": { "default": "mdi:ev-station" },
+      "power": { "default": "mdi:flash" },
+      "session_time": { "default": "mdi:timer-outline" },
+      "session_money": { "default": "mdi:cash" },
+      "session_energy": { "default": "mdi:lightning-bolt" },
+      "total_energy": { "default": "mdi:counter" },
+      "meter_1_energy": { "default": "mdi:counter" },
+      "meter_2_energy": { "default": "mdi:counter" },
+      "adaptive_current": { "default": "mdi:current-ac" },
+      "adaptive_mode_status": { "default": "mdi:auto-mode" },
+      "evse_type": { "default": "mdi:sine-wave" },
+      "leakage_current": { "default": "mdi:water-alert" },
+      "battery_voltage": { "default": "mdi:battery" }
+    },
+    "switch": {
+      "charging_enabled": {
+        "default": "mdi:ev-station",
+        "state": { "off": "mdi:ev-plug-type2" }
+      },
+      "restricted_mode": { "default": "mdi:speedometer-slow" },
+      "ground_check": { "default": "mdi:earth" },
+      "one_charge": { "default": "mdi:numeric-1-circle-outline" },
+      "led_control": { "default": "mdi:led-on" }
+    },
+    "number": {
+      "charging_current": { "default": "mdi:current-ac" },
+      "adaptive_voltage": { "default": "mdi:sine-wave" }
+    },
+    "select": {
+      "adaptive_mode": { "default": "mdi:auto-mode" }
+    },
+    "button": {
+      "reset_meter_1": { "default": "mdi:counter" },
+      "reset_meter_2": { "default": "mdi:counter" }
+    }
+  }
+}

@@ -14,7 +14,7 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import LIMIT_EVSE_ENABLED, PILOT_CONNECTED_VALUES, STATE_CHARGING
+from .const import PILOT_CONNECTED_VALUES, STATE_CHARGING
 from .coordinator import EvseConfigEntry, EvseEnergyCoordinator
 from .entity import EvseEnergyEntity
 
@@ -43,7 +43,7 @@ BINARY_SENSORS: tuple[EvseBinarySensorDescription, ...] = (
     EvseBinarySensorDescription(
         key="enabled",
         translation_key="enabled",
-        is_on_fn=lambda c: c.limit_bit(LIMIT_EVSE_ENABLED),
+        is_on_fn=lambda c: c.charging_enabled,
     ),
     EvseBinarySensorDescription(
         key="ground_fault",
