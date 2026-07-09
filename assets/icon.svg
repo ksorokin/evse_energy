@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="EVSE Energy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fbf71"/>
+      <stop offset="1" stop-color="#1f9d57"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- EV charging plug body -->
+  <g fill="#ffffff">
+    <rect x="86" y="70" width="84" height="96" rx="20"/>
+    <!-- pins -->
+    <circle cx="112" cy="100" r="9" fill="#1f9d57"/>
+    <circle cx="144" cy="100" r="9" fill="#1f9d57"/>
+    <circle cx="112" cy="132" r="9" fill="#1f9d57"/>
+    <circle cx="144" cy="132" r="9" fill="#1f9d57"/>
+    <!-- cable -->
+    <path d="M128 166 v18 q0 22 -22 22 h-14" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- energy bolt -->
+  <path d="M150 96 l-30 44 h20 l-10 40 42 -56 h-22 z" fill="#ffd23f" stroke="#1f9d57" stroke-width="3" stroke-linejoin="round"/>
+</svg>
